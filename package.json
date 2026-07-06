@@ -1,0 +1,60 @@
+# Privacy Policy — DRAFT
+
+**⚠️ This is a starting-point draft, not finished legal advice. Have this reviewed
+against Nigeria's Data Protection Act (NDPA 2023) — especially the sections on BVN,
+NIN, and biometric (selfie) data, which are treated as sensitive personal data —
+before publishing. You likely need to register with the Nigeria Data Protection
+Commission (NDPC) as a data controller/processor depending on your processing volume.**
+
+_Last updated: [DATE]_
+
+## 1. What we collect, and why — mapped to exactly what this app does
+
+| Data | Why we collect it | Who sees it | Retention |
+|---|---|---|---|
+| Name, email, phone | Account creation, communication | You, admin | Until account deletion |
+| Password (hashed, never stored in plain text) | Login | No one — not even us, in reversible form | Until account deletion |
+| BVN, NIN (full number) | Sent to our verification provider (Dojah) for one-time identity check | Dojah only, momentarily — **we never store the full number** | Not retained by us |
+| BVN/NIN last 4 digits | So you can recognize your own verification record | You, admin | Until account deletion |
+| Live selfie photo | Face-matched against your BVN/NIN photo to confirm identity | Admin (if manual review needed), Dojah | [ ] **set your retention period — recommend deleting after N months unless needed for an active dispute** |
+| Live GPS location (one-time, at listing creation) | Confirms you were physically at the property you're listing | Admin (if flagged for review) | Stored with the listing record |
+| Listing photos | Shown to tenants browsing | Public (anyone using the app) | Until listing/account deletion |
+| Payment details | Processed entirely by Paystack — we never see or store your card number | Paystack | Per Paystack's own policy |
+| Bank account details (landlords only) | So we can pay you out via Paystack Transfers | Paystack, admin | Until account deletion |
+| Chat messages | Enables tenant/landlord communication | Both parties in the conversation, admin (for dispute investigation only) | Until account deletion |
+| Push notification token | Delivers notifications to your device | Expo (relay only) | Until you log out/uninstall |
+
+## 2. Legal basis for processing
+[ ] **Insert your legal basis for each category above under NDPA — likely
+consent for BVN/NIN/selfie, contract necessity for payments/listings.**
+
+## 3. Third parties we share data with
+- **Paystack** — payment processing and payouts (their own privacy policy applies)
+- **Dojah** — BVN/NIN verification and selfie face-matching (their own privacy policy applies)
+- **Google** — address geocoding and Street View lookups (no personal data beyond the address text)
+- **Cloudinary** — image storage (selfies, listing photos)
+- **Expo** — push notification delivery
+
+## 4. Your rights
+You can, at any time:
+- View your data via your Profile
+- Delete your account in-app (Settings → Delete my account) — this anonymizes
+  your personal information; payment records are retained in anonymized form
+  for financial recordkeeping as required by law
+- [ ] **Insert your process for data export requests, and your NDPC-registered
+  contact/DPO if applicable**
+
+## 5. Children
+Landlord is not directed at anyone under 18. We don't knowingly collect data
+from minors.
+
+## 6. Security
+Passwords are hashed (never stored in plain text). BVN/NIN full numbers are
+never persisted in our database. Selfies are stored with restricted access.
+[ ] **Insert details of your actual security practices, encryption at rest, etc.**
+
+## 7. Changes to this policy
+[ ] **Insert your notice process for material changes.**
+
+## 8. Contact
+[ ] **Insert your registered business name and a real contact/DPO email.**

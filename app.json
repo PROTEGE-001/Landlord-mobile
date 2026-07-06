@@ -1,0 +1,58 @@
+# App Store / Play Store Readiness Checklist
+
+Everything below is mapped to what *this specific app* actually collects and does —
+not a generic checklist. Items marked **[CODE READY]** are already built; items
+marked **[YOU]** need you, personally, outside this chat.
+
+## Accounts & fees
+- [ ] **[YOU]** Apple Developer Program membership — $99/year, needs a real name/DUNS if submitting as an org
+- [ ] **[YOU]** Google Play Console account — $25 one-time
+- [ ] **[YOU]** A registered business entity (CAC registration) — both stores increasingly ask for this for financial-adjacent apps
+
+## App content & metadata
+- [ ] **[YOU]** App icon, splash screen, and screenshots on real device sizes (`assets/` folder has placeholders only)
+- [ ] **[YOU]** App Store / Play Store descriptions, keywords, category (Finance? Lifestyle? House & Home?)
+- [ ] **[YOU]** Remove any remaining demo/mock data before the build you submit
+
+## Required account features
+- [x] **[CODE READY]** Account deletion reachable in-app (`ProfileScreen.js` → `DELETE /api/auth/me`)
+- [x] **[CODE READY]** Password reset flow
+- [x] **[CODE READY]** Email verification on signup
+- [ ] **[YOU]** Decide if you also want phone/OTP verification for tenants (currently email only)
+
+## Permissions — justify each one honestly in your store listing
+- [x] **[CODE READY]** Camera — usage string set in `app.json` (`NSCameraUsageDescription`, Android `CAMERA` permission), used only for live KYC selfies
+- [x] **[CODE READY]** Location — usage string set (`NSLocationWhenInUseUsageDescription`, Android `ACCESS_FINE_LOCATION`), used only once at listing creation, not background tracking
+- [x] **[CODE READY]** Photo library — usage string set, used only for picking listing photos
+- [x] **[CODE READY]** Push notifications — Android `POST_NOTIFICATIONS` permission declared
+- [ ] **[YOU]** In Google Play Console → App content → Permissions declaration form, explain the location permission clearly (one-time verification, not tracking) — Play reviewers scrutinize `ACCESS_FINE_LOCATION` heavily
+
+## Data safety / privacy disclosures
+- [ ] **[YOU]** Apple App Store Connect → App Privacy — declare collection of: name, email, phone, precise location (linked to identity), photos, government ID numbers (BVN/NIN — Apple has a "Government ID" category), financial info (bank account for payouts)
+- [ ] **[YOU]** Google Play Console → App content → Data safety — same categories, Google's form structure differs slightly
+- [ ] **[YOU]** Host `legal/PrivacyPolicy.md` (after lawyer review) at a real URL — both stores require a live link, not just in-app text
+- [ ] **[YOU]** Host `legal/TermsOfService.md` similarly
+
+## Apple-specific
+- [ ] **[YOU]** Guideline 4.2 (Minimum Functionality) — satisfied by building this as a real React Native app (done) rather than a wrapped website — **do not submit a WebView wrapper of the web prototype**
+- [ ] **[YOU]** Guideline 3.1.1 (In-App Purchase) — you're exempt because you sell a real-world service (rental), not digital content, same category as Airbnb/Uber. **State this explicitly in your App Review notes** so the reviewer doesn't flag Paystack checkout by mistake.
+- [ ] **[YOU]** Guideline 5.1.1 — expect closer manual review given BVN/NIN/biometric collection; be ready to explain your verification flow and provide supporting business documentation if Apple asks
+- [ ] **[YOU]** If you ever add Google/Facebook login, Guideline 4.8 requires adding "Sign in with Apple" too — currently not applicable (email/password only)
+- [ ] **[YOU]** TestFlight beta test with a handful of real users before public submission — strongly recommended given the payment/KYC complexity
+
+## Google Play-specific
+- [ ] **[YOU]** Play Console → Financial Features declaration — required because money moves through your platform
+- [ ] **[YOU]** Play Console → Sensitive Permissions declaration for `ACCESS_FINE_LOCATION` and `CAMERA`
+- [ ] **[YOU]** User-generated content moderation policy — you already have this mechanically (`Report` feature, admin review queues); state it explicitly in your Play Console content declarations
+- [ ] **[YOU]** Target API level — whatever Expo SDK 51 targets by default should currently satisfy Play's minimum target API requirement; re-check this at build time since Play's minimum rises periodically
+
+## Security — non-negotiable before real users touch real money
+- [x] **[CODE READY]** Admin 2FA (`POST /api/auth/2fa/setup`, `Admin2FASetupScreen.js`) — **turn this on for every admin account before launch**
+- [x] **[CODE READY]** Audit log for every payment release/refund/KYC decision
+- [ ] **[YOU]** Restrict your Google Maps / Dojah / Paystack / Cloudinary API keys by domain/IP in each provider's dashboard
+- [ ] **[YOU]** Set up basic uptime/error monitoring on your deployed backend (e.g. Sentry, or your host's built-in logs) before launch
+
+## Regulatory (outside app-store scope, but will block a real launch)
+- [ ] **[YOU]** Conversation with a Nigerian fintech/data-protection lawyer about CBN payment-aggregation rules for holding tenant funds
+- [ ] **[YOU]** NDPC registration as a data controller if your processing volume requires it
+- [ ] **[YOU]** Finalize `legal/*.md` drafts with that lawyer before publishing them as real policies
